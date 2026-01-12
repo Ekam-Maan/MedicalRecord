@@ -146,6 +146,8 @@ def register(user_data: UserCreate, db: Session = Depends(get_db)):
         full_name=user_data.full_name,
         user_type=user_data.user_type
     )
+    print('adding...... '+ user_data.user_type + "  -  " + user_data.username )
+    print(db_user)
     db.add(db_user)
     db.commit()
     db.refresh(db_user)
@@ -153,8 +155,15 @@ def register(user_data: UserCreate, db: Session = Depends(get_db)):
 
 @router.post("/login")
 def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
+
+    print("Yes!!!!!!!!!!!!!!!! + user name received: " + repr(form_data.username))
     user = db.query(User).filter(User.username == form_data.username).first()
+    #print("Yes!!!!!!!!!!!!!!!! + user name fetched: " + repr(user.username))
     if not user or not verify_password(form_data.password, user.hashed_password):
+        if(not user):
+            print("not user " + user)
+        else:
+            print("wrong password")
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Incorrect username or password",

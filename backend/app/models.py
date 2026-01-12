@@ -7,6 +7,8 @@ import enum
 class UserType(str, enum.Enum):
     INDIVIDUAL = "individual"
     LAB = "lab"
+    DOCTOR = "doctor"
+    PHARMACY = "pharmacy"
 
 class User(Base):
     __tablename__ = "users"

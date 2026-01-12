@@ -156,6 +156,11 @@ def parse_blood_report(file_path: str, file_type: str) -> Dict:
     # Parse test results
     test_results = []
     lines = text.split('\n')
+
+    print('printing text: ' + text + '/n')
+    print('-------------------------------------------------------')
+    print(lines)
+
     
     for i, line in enumerate(lines):
         line_lower = line.lower()
